@@ -5,7 +5,9 @@ import { SectionLabel } from './components/SectionLabel'
 import { projects, type ProjectId } from './data/projects'
 import { skillGroups } from './data/skills'
 
-const cvHref = '/CV_GRANDVILLE_Regoboth_BUT3RT_Stage.pdf'
+const cvPath = '/CV_GRANDVILLE_Regoboth_BUT3RT_Stage.pdf'
+const cvVersion = import.meta.env.VITE_CV_VERSION
+const cvHref = cvVersion ? `${cvPath}?v=${encodeURIComponent(cvVersion)}` : cvPath
 const navigation = [
   ['PROFIL', '#profil'], ['COMPÉTENCES', '#competences'], ['PROJETS', '#projets'], ['EXPÉRIENCE', '#experience'], ['CONTACT', '#contact'],
 ] as const

@@ -30,7 +30,9 @@ jobs:
         run: npm run lint
 
       - name: Build
-        run: npm run build
+        run: |
+          export VITE_CV_VERSION="$(git hash-object public/CV_GRANDVILLE_Regoboth_BUT3RT_Stage.pdf)"
+          npm run build
 
       - name: Verify built CV
         run: |
